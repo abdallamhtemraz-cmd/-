@@ -35,7 +35,6 @@
 
   let requestChannel = null;
 
-  let lastRealtimeNotice = 0;
   let realtimeRefreshTimer = null;
 
   // Batch bursty realtime events into one refresh to reduce repeated queries.
