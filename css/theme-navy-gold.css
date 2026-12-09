@@ -1,0 +1,48 @@
+/* MASR EL RAQAMEYA — NAVY & GOLD PREMIUM THEME */
+:root{
+ --bg:#0B1220; --panel:#111C2E; --panel2:#17243A; --line:#293A54;
+ --txt:#EAF0F8; --muted:#A4B2C7; --primary:#C5A46D; --primary2:#E0C58E;
+ --success:#4D9C83; --danger:#D46F79; --warn:#C5A46D;
+ --shadow:0 18px 48px rgba(0,0,0,.28); --r:20px;
+}
+html,body{background:#0B1220!important;color:#EAF0F8!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,rgba(197,164,109,.09),transparent 36%),radial-gradient(ellipse at 100% 20%,rgba(49,91,145,.12),transparent 34%)!important}
+.glass,.panel,.login-card,.modal-card,.topbar,.table-wrap,.request-card,.kv,.image-upload{
+ background:#111C2E!important;border-color:#293A54!important;color:#EAF0F8!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.20)!important;backdrop-filter:blur(12px)
+}
+.hero{background:linear-gradient(135deg,#17243A,#1B2B43)!important;border-color:#34445C!important;color:#F4F7FC!important}
+.brand-badge,.logo{background:#C5A46D!important;box-shadow:0 8px 24px rgba(197,164,109,.18)!important}
+.brand-meta strong,.panel-head h2,.hero h1{color:#F4F7FC!important}
+.role{background:rgba(197,164,109,.14)!important;color:#E0C58E!important;border:1px solid rgba(197,164,109,.25)!important}
+.nav .ghost,.ghost{background:#17243A!important;border:1px solid #34445C!important;color:#DCE5F2!important}
+.btn{border-color:#34445C!important;color:#EAF0F8!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.18)}
+.primary{background:linear-gradient(135deg,#C5A46D,#A8874F)!important;color:#101827!important;border-color:#C5A46D!important;font-weight:700}
+.success{background:#286A58!important;color:#fff!important;border-color:#347F6B!important}
+.danger{background:rgba(212,111,121,.13)!important;color:#F0A0A7!important;border:1px solid rgba(212,111,121,.35)!important}
+.warn{background:rgba(197,164,109,.13)!important;color:#E0C58E!important;border:1px solid rgba(197,164,109,.32)!important}
+.field label{color:#C7D2E2!important}
+.input,.select,.textarea{background:#0D1727!important;color:#EAF0F8!important;border-color:#30415B!important}
+.input::placeholder,.textarea::placeholder{color:#71839D!important}
+.input:focus,.select:focus,.textarea:focus{border-color:#C5A46D!important;box-shadow:0 0 0 3px rgba(197,164,109,.12)!important}
+.action-card,.action-card:nth-child(2),.action-card:nth-child(3){background:linear-gradient(145deg,#17243A,#121E31)!important;border-color:#2C3D57!important;color:#EAF0F8!important}
+.action-card:hover{border-color:#C5A46D!important;box-shadow:0 12px 28px rgba(0,0,0,.22)!important}
+.table th{background:#1A2A42!important;color:#E0C58E!important}
+.table th,.table td{border-bottom-color:#293A54!important}
+.table tbody tr:hover{background:#1A2940!important}
+.kv-copy{background:#17243A!important;border-color:#30415B!important;color:#E0C58E!important}
+.kv-copy:hover{background:#20324B!important}
+.kv-copy.copied{background:#16372F!important;border-color:#347F6B!important;color:#8ED1B9!important}
+.pending{background:rgba(197,164,109,.15)!important;color:#E0C58E!important}
+.done{background:rgba(77,156,131,.15)!important;color:#8ED1B9!important}
+.rejected{background:rgba(212,111,121,.15)!important;color:#F0A0A7!important}
+.modal{background:rgba(3,8,16,.78)!important;backdrop-filter:blur(5px)}
+.toast{background:#17243A!important;border-color:#3B4E69!important;color:#F4F7FC!important}
+.muted,.note,.empty{color:#A4B2C7!important}
+.error{color:#F0A0A7!important}
+.table,.request-grid{color:#EAF0F8!important}
+.logo{background:#111C2E!important;border:1px solid #34445C!important;box-shadow:0 12px 30px rgba(0,0,0,.3)!important}
+.brand-badge{background:#111C2E!important;border:1px solid rgba(197,164,109,.35)!important}
+.home-hero-art{background:#111C2E!important;border-color:#34445C!important;box-shadow:0 12px 30px rgba(0,0,0,.25)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
