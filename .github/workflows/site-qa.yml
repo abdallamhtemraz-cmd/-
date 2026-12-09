@@ -1,0 +1,36 @@
+name: Site QA
+
+on:
+  push:
+    branches:
+      - redesign-navy-gold
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-check:
+    name: Static asset and syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check local assets and HTML
+        run: python scripts/qa_smoke.py
+
+      - name: Check JavaScript syntax
+        run: node --check js/app.js
