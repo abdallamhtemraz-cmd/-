@@ -47,7 +47,7 @@ def main():
 
     # Validate local file references used in src/href (ignore absolute URLs,
     # anchors, data URLs, and protocol-relative references).
-    refs = re.findall(r'''(?:src|href)\\s*=\\s*["']([^"']+)["']''', html, re.I)
+    refs = re.findall(r'''(?:src|href)\s*=\s*["']([^"']+)["']''', html, re.I)
     for ref in refs:
         if ref.startswith(("https://", "http://", "//", "data:", "#", "mailto:", "tel:")):
             continue
