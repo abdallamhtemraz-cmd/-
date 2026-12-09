@@ -36,6 +36,27 @@
   let requestChannel = null;
 
   let lastRealtimeNotice = 0;
+  let realtimeRefreshTimer = null;
+
+  // Batch bursty realtime events into one refresh to reduce repeated queries.
+  function scheduleRealtimeRefresh(resetRequests = false){
+    if(realtimeRefreshTimer){
+      clearTimeout(realtimeRefreshTimer);
+    }
+
+    realtimeRefreshTimer = setTimeout(() => {
+      realtimeRefreshTimer = null;
+      loadPendingCount();
+
+      const requestsPageEl = $('#requestsPage');
+      if(
+        requestsPageEl &&
+        !requestsPageEl.classList.contains('hidden')
+      ){
+        loadRequests(resetRequests);
+      }
+    }, 300);
+  }
 
 
   const $ = s =>
@@ -3565,18 +3586,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
             );
 
 
-            loadPendingCount();
-
-
-            if(
-              !$('#requestsPage')
-                .classList
-                .contains('hidden')
-            ){
-
-              loadRequests(true);
-
-            }
+            scheduleRealtimeRefresh(true);
 
           }
         )
@@ -3592,18 +3602,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
 
           () => {
 
-            loadPendingCount();
-
-
-            if(
-              !$('#requestsPage')
-                .classList
-                .contains('hidden')
-            ){
-
-              loadRequests();
-
-            }
+            scheduleRealtimeRefresh(false);
 
           }
         )
