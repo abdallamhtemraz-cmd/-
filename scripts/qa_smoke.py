@@ -38,12 +38,22 @@ def main():
         "css/base.css",
         "css/theme-navy-gold.css",
         "js/app.js",
+        "pages/home.html",
+        "pages/add.html",
+        "pages/inquiry.html",
+        "pages/requests.html",
     ]
     for asset in required:
         if not (ROOT / asset).is_file():
             return fail(f"required asset missing: {asset}")
         if asset not in html:
             return fail(f"index.html does not reference required asset: {asset}")
+
+    # Ensure the app shell loads every separated page fragment before app.js.
+    for page in ("home", "add", "inquiry", "requests"):
+        fragment_path = f"/pages/{page}.html"
+        if fragment_path not in html:
+            return fail(f"index.html does not load page fragment: {fragment_path}")
 
     # Validate local file references used in src/href (ignore absolute URLs,
     # anchors, data URLs, and protocol-relative references).

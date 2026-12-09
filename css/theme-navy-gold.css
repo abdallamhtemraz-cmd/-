@@ -9,7 +9,7 @@ html,body{background:#0B1220!important;color:#EAF0F8!important}
 body{background-image:radial-gradient(ellipse at 12% 0%,rgba(197,164,109,.09),transparent 36%),radial-gradient(ellipse at 100% 20%,rgba(49,91,145,.12),transparent 34%)!important}
 .glass,.panel,.login-card,.modal-card,.topbar,.table-wrap,.request-card,.kv,.image-upload{
  background:#111C2E!important;border-color:#293A54!important;color:#EAF0F8!important;
- box-shadow:0 12px 36px rgba(0,0,0,.20)!important;backdrop-filter:blur(12px)
+ box-shadow:0 12px 36px rgba(0,0,0,.20)!important;backdrop-filter:none
 }
 .hero{background:linear-gradient(135deg,#17243A,#1B2B43)!important;border-color:#34445C!important;color:#F4F7FC!important}
 .brand-badge,.logo{background:#C5A46D!important;box-shadow:0 8px 24px rgba(197,164,109,.18)!important}
@@ -37,7 +37,7 @@ body{background-image:radial-gradient(ellipse at 12% 0%,rgba(197,164,109,.09),tr
 .pending{background:rgba(197,164,109,.15)!important;color:#E0C58E!important}
 .done{background:rgba(77,156,131,.15)!important;color:#8ED1B9!important}
 .rejected{background:rgba(212,111,121,.15)!important;color:#F0A0A7!important}
-.modal{background:rgba(3,8,16,.78)!important;backdrop-filter:blur(5px)}
+.modal{background:rgba(3,8,16,.78)!important;backdrop-filter:none}
 .toast{background:#17243A!important;border-color:#3B4E69!important;color:#F4F7FC!important}
 .muted,.note,.empty{color:#A4B2C7!important}
 .error{color:#F0A0A7!important}
@@ -45,4 +45,9 @@ body{background-image:radial-gradient(ellipse at 12% 0%,rgba(197,164,109,.09),tr
 .logo{background:#111C2E!important;border:1px solid #34445C!important;box-shadow:0 12px 30px rgba(0,0,0,.3)!important}
 .brand-badge{background:#111C2E!important;border:1px solid rgba(197,164,109,.35)!important}
 .home-hero-art{background:#111C2E!important;border-color:#34445C!important;box-shadow:0 12px 30px rgba(0,0,0,.25)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Performance pass: avoid expensive blur and per-view entrance animation on low-end devices. */
+.page{animation:none!important}
+@media (hover:hover){.action-card:hover,.btn:hover{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

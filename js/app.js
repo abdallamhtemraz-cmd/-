@@ -46,16 +46,20 @@
 
     realtimeRefreshTimer = setTimeout(() => {
       realtimeRefreshTimer = null;
-      loadPendingCount();
 
       const requestsPageEl = $('#requestsPage');
-      if(
+      const requestsPageVisible =
         requestsPageEl &&
-        !requestsPageEl.classList.contains('hidden')
-      ){
+        !requestsPageEl.classList.contains('hidden');
+
+      // loadRequests already refreshes the pending count; avoid a duplicate
+      // Supabase query while the admin requests page is open.
+      if(requestsPageVisible){
         loadRequests(resetRequests);
+      }else{
+        loadPendingCount();
       }
-    }, 300);
+    }, 450);
   }
 
 
@@ -2398,7 +2402,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
             type="button"
             onclick="downloadAllImages('${x.id}')"
           >
-            ⬇ حفظ كل الصور
+             حفظ كل الصور
           </button>
         ` : `
           <div class="empty" style="padding:22px;border:1px dashed #315b7d;border-radius:14px;background:#071521">
@@ -2969,7 +2973,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
                       type="button"
                       id="downloadAllModalBtn"
                     >
-                      ⬇ حفظ كل الصور
+                       حفظ كل الصور
                     </button>
                   `
                   : ''
@@ -3523,7 +3527,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
 
 
     toast(
-      `🔔 طلب جديد من ${row?.full_name || 'مستخدم'}${
+      ` طلب جديد من ${row?.full_name || 'مستخدم'}${
         row?.phone
           ? ' — ' + row.phone
           : ''
@@ -3561,26 +3565,8 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
 
           payload => {
 
-            const now =
-              Date.now();
-
-
-            /*
-              منع إشعارين لنفس الحدث
-            */
-
-            if(
-              now -
-              lastRealtimeNotice <
-              800
-            )
-              return;
-
-
-            lastRealtimeNotice =
-              now;
-
-
+            // Each INSERT is a distinct request; do not suppress valid
+            // notifications merely because two users submitted close together.
             notifyAdminNewRequest(
               payload.new
             );
