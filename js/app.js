@@ -2398,7 +2398,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
             type="button"
             onclick="downloadAllImages('${x.id}')"
           >
-            ⬇ حفظ كل الصور
+             حفظ كل الصور
           </button>
         ` : `
           <div class="empty" style="padding:22px;border:1px dashed #315b7d;border-radius:14px;background:#071521">
@@ -2969,7 +2969,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
                       type="button"
                       id="downloadAllModalBtn"
                     >
-                      ⬇ حفظ كل الصور
+                       حفظ كل الصور
                     </button>
                   `
                   : ''
@@ -3523,7 +3523,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
 
 
     toast(
-      `🔔 طلب جديد من ${row?.full_name || 'مستخدم'}${
+      ` طلب جديد من ${row?.full_name || 'مستخدم'}${
         row?.phone
           ? ' — ' + row.phone
           : ''
