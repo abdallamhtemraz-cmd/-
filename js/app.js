@@ -3618,18 +3618,7 @@ async function enterApp(role, targetPage = 'home', routeOptions = {}) {
 
           () => {
 
-            loadPendingCount();
-
-
-            if(
-              !$('#requestsPage')
-                .classList
-                .contains('hidden')
-            ){
-
-              loadRequests();
-
-            }
+            scheduleRealtimeRefresh(false);
 
           }
         )
